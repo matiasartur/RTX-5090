@@ -153,8 +153,6 @@ ul {
 }
 
 .cta {
-  --magnet-x: 0px;
-  --magnet-y: 0px;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -166,17 +164,12 @@ ul {
   font-weight: 500;
   letter-spacing: -0.01em;
   overflow: hidden;
-  transform: translate(var(--magnet-x), var(--magnet-y));
-  transition: transform 0.35s var(--ease-out), background-color 0.3s, border-color 0.3s,
+  transition: scale 0.35s var(--ease-out), background-color 0.3s, border-color 0.3s,
     box-shadow 0.4s;
 }
 
-.cta svg {
-  transition: transform 0.35s var(--ease-out);
-}
-
-.cta:hover svg {
-  transform: translateX(4px);
+.cta:hover {
+  scale: 1.06;
 }
 
 .cta--primary {
@@ -185,21 +178,8 @@ ul {
   box-shadow: 0 0 0 rgba(118, 185, 0, 0);
 }
 
-.cta--primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform 0.65s var(--ease-out);
-}
-
 .cta--primary:hover {
   box-shadow: 0 10px 40px -8px rgba(118, 185, 0, 0.6);
-}
-
-.cta--primary:hover::after {
-  transform: translateX(120%);
 }
 
 .cta--ghost {
