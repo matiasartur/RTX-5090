@@ -45,11 +45,50 @@ function buildPoseTimeline(stage, pinElement, onStepChange) {
   return timeline;
 }
 
+const CALLOUT_FADE_OUT_SECONDS = 0.25;
+const CALLOUT_FADE_IN_SECONDS = 0.45;
+
+function createCalloutFader(calloutElement, activeIndexRef) {
+  const state = { displayedIndex: activeIndexRef.current, isFadingOut: false };
+
+  const fadeIn = () => {
+    state.displayedIndex = activeIndexRef.current;
+    state.isFadingOut = false;
+    gsap.to(calloutElement, {
+      opacity: 1,
+      duration: CALLOUT_FADE_IN_SECONDS,
+      ease: "power2.out",
+      overwrite: true,
+    });
+  };
+
+  const fadeOutIfStepChanged = () => {
+    if (state.isFadingOut) return;
+    if (state.displayedIndex === activeIndexRef.current) return;
+
+    state.isFadingOut = true;
+    gsap.to(calloutElement, {
+      opacity: 0,
+      duration: CALLOUT_FADE_OUT_SECONDS,
+      ease: "power2.in",
+      overwrite: true,
+      onComplete: fadeIn,
+    });
+  };
+
+  const stop = () => gsap.killTweensOf(calloutElement);
+
+  return { state, fadeOutIfStepChanged, stop };
+}
+
 function startCalloutLoop(scene, calloutElement, canvasElement, activeIndexRef) {
+  const fader = createCalloutFader(calloutElement, activeIndexRef);
   let frame = null;
 
   const update = () => {
-    const step = ENGINEERING_STEPS[activeIndexRef.current];
+    fader.fadeOutIfStepChanged();
+
+    const step = ENGINEERING_STEPS[fader.state.displayedIndex];
     const anchor = scene.projectAnchor(step.anchor);
     if (anchor) {
       renderCallout(calloutElement, anchor, step.title, canvasElement.clientWidth, canvasElement.clientHeight);
@@ -58,7 +97,11 @@ function startCalloutLoop(scene, calloutElement, canvasElement, activeIndexRef) 
   };
 
   update();
-  return () => cancelAnimationFrame(frame);
+
+  return () => {
+    cancelAnimationFrame(frame);
+    fader.stop();
+  };
 }
 
 export default function EngineeringSection({ reducedMotion }) {
