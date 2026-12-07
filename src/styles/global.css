@@ -108,7 +108,9 @@ ul {
 .reveal-word {
   display: inline-block;
   overflow: hidden;
+  padding-top: 0.2em;
   padding-bottom: 0.08em;
+  margin-top: -0.2em;
   margin-bottom: -0.08em;
   vertical-align: top;
 }
