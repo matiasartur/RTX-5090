@@ -55,7 +55,7 @@ export default function HeroSection({ reducedMotion }) {
     () => {
       if (reducedMotion) return;
 
-      gsap.from(".hero__eyebrow, .hero__subtitle, .hero__actions, .hero__scroll-cue", {
+      gsap.from(".hero__subtitle, .hero__actions, .hero__scroll-cue", {
         opacity: 0,
         y: 24,
         duration: 1.2,
@@ -85,10 +85,6 @@ export default function HeroSection({ reducedMotion }) {
       <ParticleField reducedMotion={reducedMotion} />
 
       <div className="hero__copy hero__copy--top">
-        <p className="hero__eyebrow">
-          <span className="dot" aria-hidden="true" />
-          GeForce RTX 5090 · Arquitetura NVIDIA Blackwell
-        </p>
         <RevealText
           as="h1"
           text="A NOVA ERA DOS GRÁFICOS."

@@ -325,28 +325,7 @@ ul {
   z-index: 1;
 }
 
-.hero__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  font-size: 12.5px;
-  color: var(--metal);
-  background: rgba(245, 245, 245, 0.03);
-}
-
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 12px var(--green);
-}
-
 .hero__title {
-  margin-top: 22px;
   font-size: clamp(3rem, 7.6vw, 8.4rem);
   font-weight: 700;
   line-height: 0.9;
